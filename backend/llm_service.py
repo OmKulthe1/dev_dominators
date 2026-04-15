@@ -21,11 +21,11 @@ async def get_groq_match(user_question: str, faq_context: str) -> dict:
 
     Match this user question: "{user_question}"
     
-    If the question is closely answered by one of the FAQs, set "matched" to true and provide the "answer".
-    If the question is NOT answered by the FAQs, set "matched" to false and set "answer" to null.
+    If the question is closely answered by one of the FAQs, set "matched" to true, provide the "answer", and provide the "matched_faq_id" (integer).
+    If the question is NOT answered by the FAQs, set "matched" to false, set "answer" to null, and set "matched_faq_id" to null.
     
     Reply STRICTLY in valid JSON format:
-    {{"matched": true/false, "answer": "..." or null}}
+    {{"matched": true/false, "answer": "..." or null, "matched_faq_id": 123 or null}}
     """
     
     try:

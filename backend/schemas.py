@@ -1,4 +1,6 @@
 from pydantic import BaseModel, Field
+from datetime import datetime
+from typing import Optional
 
 class QuestionRequest(BaseModel):
     question: str = Field(..., example="How do I reset my password?")
@@ -27,3 +29,14 @@ class FAQResponse(FAQBase):
 
     class Config:
         from_attributes = True  # Allows Pydantic to read SQLAlchemy model objects directly
+
+class FAQQueryResponse(BaseModel):
+    id: int
+    question: str
+    matched: bool
+    matched_faq_id: Optional[int] = None
+    answer: Optional[str] = None
+    created_at: datetime
+
+    class Config:
+        from_attributes = True # Crucial for reading SQLAlchemy models

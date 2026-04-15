@@ -1,0 +1,59 @@
+import { useState } from 'react';
+import { Search } from 'lucide-react';
+
+export default function UserPage() {
+  const [question, setQuestion] = useState('');
+  const [result, setResult] = useState(null);
+  const [loading, setLoading] = useState(false);
+
+  const handleAsk = async (e) => {
+    e.preventDefault();
+    if (!question) return;
+    
+    setLoading(true);
+    try {
+      const response = await fetch('http://127.0.0.1:8000/faq/match', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question })
+      });
+      const data = await response.json();
+      setResult(data);
+    } catch (error) {
+      console.error("Error fetching match:", error);
+      setResult({ matched: false, answer: "System error. Please try again later." });
+    }
+    setLoading(false);
+  };
+
+  return (
+    <div className="user-page">
+      <div className="hero">
+        <h1>How can we help you today?</h1>
+        <p>Ask a question and our AI will find the best answer.</p>
+      </div>
+
+      <form onSubmit={handleAsk} className="search-box">
+        <input 
+          type="text" 
+          value={question}
+          onChange={(e) => setQuestion(e.target.value)}
+          placeholder="e.g., How do I reset my password?" 
+        />
+        <button type="submit" disabled={loading}>
+          {loading ? "Searching..." : <Search size={20} />}
+        </button>
+      </form>
+
+      {result && (
+        <div className={`result-card ${result.matched ? 'matched' : 'unmatched'}`}>
+          <div className="badge">
+            {result.matched ? "✅ Match Found" : "⚠️ Needs Human Review"}
+          </div>
+          <h3>Answer:</h3>
+          <p>{result.answer}</p>
+        </div>
+      )}
+    </div>
+  );
+}

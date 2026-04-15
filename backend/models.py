@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Boolean, DateTime
+from sqlalchemy import Column, Integer, String, Boolean, DateTime, ForeignKey
 from datetime import datetime
 from database import Base
 
@@ -15,5 +15,9 @@ class FAQQuery(Base):
     id = Column(Integer, primary_key=True, index=True)
     question = Column(String, nullable=False)
     matched = Column(Boolean, default=False)
+    
+    # NEW: The Foreign Key
+    matched_faq_id = Column(Integer, ForeignKey("faqs.id"), nullable=True) 
+    
     answer = Column(String, nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow)
