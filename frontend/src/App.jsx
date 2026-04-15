@@ -1,7 +1,9 @@
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+
 import UserPage from './pages/UserPage';
 import AdminPage from './pages/AdminPage';
 import './App.css';
+
 
 function App() {
   return (
@@ -20,6 +22,9 @@ function App() {
             <Route path="/admin" element={<AdminPage />} />
           </Routes>
         </main>
+        <footer className="footer">
+          <p>&copy; {new Date().getFullYear()} Hapticware Support. All rights reserved.</p>
+        </footer>
       </div>
     </BrowserRouter>
   );

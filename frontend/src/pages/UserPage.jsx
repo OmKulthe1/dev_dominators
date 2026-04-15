@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Search } from 'lucide-react';
+import { Search, Loader2 } from 'lucide-react';
 
 export default function UserPage() {
   const [question, setQuestion] = useState('');
@@ -34,21 +34,22 @@ export default function UserPage() {
       </div>
 
       <form onSubmit={handleAsk} className="search-box">
-        <input 
+        <input
+          className="input"
           type="text" 
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
           placeholder="e.g., How do I reset my password?" 
         />
-        <button type="submit" disabled={loading}>
-          {loading ? "Searching..." : <Search size={20} />}
+        <button type="submit" disabled={loading || !question} className="btn btn-primary">
+          {loading ? <Loader2 size={20} className="animate-spin" /> : <Search size={20} />}
         </button>
       </form>
 
       {result && (
-        <div className={`result-card ${result.matched ? 'matched' : 'unmatched'}`}>
-          <div className="badge">
-            {result.matched ? "✅ Match Found" : "⚠️ Needs Human Review"}
+        <div className="card result-card">
+          <div className={`badge ${result.matched ? 'badge-success' : 'badge-danger'}`}>
+            {result.matched ? "Match Found" : "Needs Human Review"}
           </div>
           <h3>Answer:</h3>
           <p>{result.answer}</p>

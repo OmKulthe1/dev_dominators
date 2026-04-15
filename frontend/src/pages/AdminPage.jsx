@@ -93,12 +93,20 @@ export default function AdminPage() {
 
   if (!token) {
     return (
-      <div className="login-container">
+      <div className="login-container card">
         <h2>Admin Login</h2>
         <form onSubmit={handleLogin} className="login-form">
-          <input type="text" value={username} onChange={e => setUsername(e.target.value)} />
-          <input type="password" value={password} onChange={e => setPassword(e.target.value)} />
-          <button type="submit">Login</button>
+          <input 
+            type="text" 
+            className="input"
+            placeholder="Username"
+            value={username} onChange={e => setUsername(e.target.value)} />
+          <input 
+            type="password" 
+            className="input"
+            placeholder="Password"
+            value={password} onChange={e => setPassword(e.target.value)} />
+          <button type="submit" className="btn btn-primary">Login</button>
         </form>
       </div>
     );
@@ -108,10 +116,10 @@ export default function AdminPage() {
     <div className="admin-page">
       <div className="admin-header">
         <h2>Admin Dashboard</h2>
-        <button onClick={handleLogout} className="logout-btn">Logout</button>
+        <button onClick={handleLogout} className="btn btn-secondary">Logout</button>
       </div>
 
-      <section className="admin-section">
+      <section className="admin-section card">
         <h3>Knowledge Base (FAQs)</h3>
         <table className="clean-table">
           <thead>
@@ -129,7 +137,7 @@ export default function AdminPage() {
                 <td>{faq.question}</td>
                 <td>{faq.answer}</td>
                 <td>
-                  <button onClick={() => deleteFaq(faq.id)} className="delete-btn">
+                  <button onClick={() => deleteFaq(faq.id)} className="btn btn-danger-ghost">
                     <Trash2 size={16} />
                   </button>
                 </td>
@@ -139,7 +147,7 @@ export default function AdminPage() {
         </table>
       </section>
 
-      <section className="admin-section">
+      <section className="admin-section card">
         <h3>Query History & Analytics</h3>
         <table className="clean-table">
           <thead>
@@ -158,7 +166,7 @@ export default function AdminPage() {
                   <td>{new Date(item.created_at).toLocaleString()}</td>
                   <td>{item.question}</td>
                   <td>
-                    <span className={`status-badge ${item.matched ? 'success' : 'warning'}`}>
+                    <span className={`badge ${item.matched ? 'badge-success' : 'badge-warning'}`}>
                       {item.matched ? 'Matched' : 'Escalated'}
                     </span>
                   </td>

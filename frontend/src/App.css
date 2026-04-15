@@ -1,57 +1,447 @@
+/* 
+  ========================================
+  MODERN DESIGN SYSTEM - VARIABLES
+  ========================================
+*/
 :root {
-  --primary: #2563eb;
-  --bg: #f8fafc;
-  --surface: #ffffff;
-  --text: #0f172a;
-  --border: #e2e8f0;
+  /* Colors */
+  --primary: #4f46e5; /* Indigo 600 */
+  --primary-hover: #4338ca; /* Indigo 700 */
+  --primary-focus-ring: rgba(99, 102, 241, 0.5);
+
+  --danger: #ef4444; /* Red 500 */
+  --danger-hover: #dc2626; /* Red 600 */
+  --danger-focus-ring: rgba(239, 68, 68, 0.5);
+
+  --bg: #f8fafc; /* Slate 50 */
+  --surface: #ffffff; /* White */
+  --border: #e2e8f0; /* Slate 200 */
+  --input-bg: #f1f5f9; /* Slate 100 */
+
+  --text-primary: #1e293b; /* Slate 800 */
+  --text-secondary: #64748b; /* Slate 500 */
+  --text-on-primary: #ffffff;
+  
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  
+  /* Sizing & Spacing */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+  /* Transitions */
+  --transition-fast: all 0.2s ease-in-out;
 }
 
+/* 
+  ========================================
+  BASE & GLOBAL STYLES
+  ========================================
+*/
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans);
   background-color: var(--bg);
-  color: var(--text);
+  color: var(--text-primary);
+  line-height: 1.6;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+h1, h2, h3 {
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+h1 { font-size: 2.25rem; }
+h2 { font-size: 1.875rem; }
+h3 { font-size: 1.5rem; }
+p { color: var(--text-secondary); }
+
+/* 
+  ========================================
+  LAYOUT COMPONENTS (App.jsx)
+  ========================================
+*/
 .navbar {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   padding: 1rem 2rem;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
-.logo { font-weight: bold; font-size: 1.2rem; color: var(--primary); }
-.nav-links a { margin-left: 1.5rem; text-decoration: none; color: var(--text); }
-.nav-links a:hover { color: var(--primary); }
+.logo { 
+  font-weight: 700; 
+  font-size: 1.25rem; 
+  color: var(--primary); 
+}
 
-.main-content { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+.nav-links {
+  display: flex;
+  gap: 0.5rem;
+}
 
-/* User Page */
-.hero { text-align: center; margin-bottom: 2rem; }
-.search-box { display: flex; gap: 0.5rem; max-width: 600px; margin: 0 auto 2rem auto; }
-.search-box input { flex: 1; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; }
-.search-box button { background: var(--primary); color: white; border: none; padding: 0 1.5rem; border-radius: 8px; cursor: pointer; }
+.nav-links a { 
+  padding: 0.5rem 1rem;
+  text-decoration: none; 
+  color: var(--text-secondary); 
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  transition: var(--transition-fast);
+}
 
-.result-card { background: var(--surface); padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border); }
-.badge { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.875rem; margin-bottom: 1rem; }
-.result-card.matched .badge { background: #dcfce7; color: #166534; }
-.result-card.unmatched .badge { background: #fee2e2; color: #991b1b; }
+.nav-links a:hover, .nav-links a:focus { 
+  color: var(--text-primary); 
+  background-color: var(--input-bg);
+  outline: none;
+}
 
-/* Admin Page */
-.admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
-.logout-btn { background: transparent; border: 1px solid var(--border); padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; }
-.admin-section { background: var(--surface); padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 2rem; overflow-x: auto; }
+.main-content { 
+  flex: 1;
+  max-width: 1100px; 
+  width: 100%;
+  margin: 0 auto; 
+  padding: 3rem 2rem; 
+}
+
+.footer {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+
+/* 
+  ========================================
+  REUSABLE COMPONENTS
+  ========================================
+*/
+.card {
+  background: var(--surface);
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1rem; 
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  text-decoration: none;
+  font-size: 1rem; 
+}
+.btn:focus-visible { /* Using focus-visible for better accessibility */
+  outline-offset: 2px;
+  outline: 2px solid var(--primary-focus-ring);
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--text-on-primary);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--input-bg);
+}
+
+.btn-danger-ghost {
+  color: var(--danger);
+  background: transparent;
+  border: none;
+  padding: 0.5rem;
+  border-radius: var(--radius-full);
+}
+.btn-danger-ghost:hover:not(:disabled) {
+  color: var(--danger-hover);
+  background-color: rgba(239, 68, 68, 0.1);
+}
+.btn-danger-ghost:focus-visible {
+  outline-color: var(--danger-focus-ring);
+}
+
+.input {
+  flex: 1; 
+  padding: 0.75rem 1rem; 
+  border: 1px solid var(--border); 
+  border-radius: var(--radius-md);
+  font-size: 1rem; 
+  background-color: var(--surface);
+  transition: var(--transition-fast);
+  color: var(--text-primary);
+}
+.input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.8;
+}
+.input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary-focus-ring);
+}
+
+.badge { 
+  display: inline-block; 
+  padding: 0.25rem 0.75rem; 
+  border-radius: var(--radius-full); 
+  font-size: 0.875rem; 
+  font-weight: 500;
+  line-height: 1.2;
+}
+.badge-success { background: #dcfce7; color: #166534; }
+.badge-warning { background: #fef9c3; color: #854d0e; }
+.badge-danger { background: #fee2e2; color: #991b1b; }
+
+/* 
+  ========================================
+  USER PAGE (UserPage.jsx)
+  ========================================
+*/
+.hero { text-align: center; margin-bottom: 3rem; }
+.hero h1 { margin-bottom: 0.5rem; }
+.hero p { max-width: 600px; margin: 0 auto; font-size: 1.125rem; }
+
+.search-box { 
+  display: flex; 
+  gap: 0.5rem; 
+  max-width: 700px; 
+  margin: 0 auto 3rem auto; 
+  background-color: var(--surface);
+  padding: 0.5rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+}
+.search-box .input {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+.search-box .input:focus {
+  box-shadow: none;
+  /* The focus ring will be on the parent .search-box */
+}
+.search-box:focus-within {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-lg), 0 0 0 2px var(--primary-focus-ring);
+}
+.search-box .btn {
+  padding: 0 1.25rem;
+}
+
+.result-card {
+  /* Uses .card styles */
+  margin-top: 2rem;
+}
+.result-card h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* 
+  ========================================
+  ADMIN PAGE (AdminPage.jsx)
+  ========================================
+*/
+.admin-header { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  margin-bottom: 2.5rem; 
+}
+
+.admin-section { 
+  /* Uses .card styles */
+  margin-bottom: 2rem; 
+  overflow-x: auto; 
+}
+.admin-section h3 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+
+.clean-table { 
+  width: 100%; 
+  border-collapse: collapse; 
+  text-align: left; 
+  font-size: 0.9rem;
+}
+.clean-table th, .clean-table td { 
+  padding: 1rem; 
+  border-bottom: 1px solid var(--border); 
+  vertical-align: middle;
+}
+.clean-table th { 
+  background: var(--bg); 
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+.clean-table tbody tr:hover {
+  background-color: var(--bg);
+}
+.clean-table td:last-child {
+  text-align: right;
+}
+.clean-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* 
+  ========================================
+  LOGIN FORM (AdminPage.jsx)
+  ========================================
+*/
+.login-container { 
+  max-width: 400px; 
+  margin: 4rem auto; 
+  text-align: center;
+  /* Uses .card styles */
+}
+.login-container h2 {
+  margin-top: 0;
+  margin-bottom: 2rem;
+}
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  text-align: left;
+}
+.login-form .input {
+  width: 100%;
+  box-sizing: border-box; /* To include padding in width */
+}
+.login-form .btn {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+/* 
+  ========================================
+  UTILITIES
+  ========================================
+*/
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+  outline-offset: 2px;
+}
+
+.admin-section { background: var(--surface); padding: 1.5rem; border-radius: var(--border-radius-md); border: 1px solid var(--border); margin-bottom: 2rem; overflow-x: auto; }
 
 .clean-table { width: 100%; border-collapse: collapse; text-align: left; }
 .clean-table th, .clean-table td { padding: 0.75rem; border-bottom: 1px solid var(--border); }
 .clean-table th { background: #f1f5f9; }
-.delete-btn { color: #ef4444; background: none; border: none; cursor: pointer; }
-.status-badge { padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; }
+
+.delete-btn { 
+  color: #ef4444; 
+  background: none; 
+  border: none; 
+  cursor: pointer; 
+  transition: color 0.2s ease-in-out, transform 0.1s ease-in-out; /* Smooth hover/active effects */
+}
+.delete-btn:hover {
+  color: #dc2626; /* Slightly darker red on hover */
+  transform: scale(1.1); /* Subtle grow effect */
+}
+.delete-btn:focus {
+  outline: 2px solid #ef4444;
+  outline-offset: 2px;
+}
+
+.status-badge { padding: 0.25rem 0.5rem; border-radius: var(--border-radius-sm); font-size: 0.75rem; }
 .status-badge.success { background: #dcfce7; color: #166534; }
 .status-badge.warning { background: #fef08a; color: #854d0e; }
 
 /* Login Form */
-.login-container { max-width: 400px; margin: 4rem auto; background: var(--surface); padding: 2rem; border-radius: 8px; border: 1px solid var(--border); text-align: center;}
-.login-form input { display: block; width: 90%; margin: 1rem auto; padding: 0.75rem; border: 1px solid var(--border); border-radius: 4px;}
-.login-form button { width: 95%; background: var(--primary); color: white; padding: 0.75rem; border: none; border-radius: 4px; cursor: pointer;}
+.login-container { 
+  max-width: 400px; 
+  margin: 4rem auto; 
+  background: var(--surface); 
+  padding: 2rem; 
+  border-radius: var(--border-radius-md); /* Consistent border radius */
+  border: 1px solid var(--border); 
+  text-align: center;
+}
+.login-form input { 
+  display: block; 
+  width: 90%; 
+  margin: 1rem auto; 
+  padding: 0.75rem; 
+  border: 1px solid var(--border); 
+  border-radius: var(--border-radius-sm); /* Consistent border radius */
+  font-size: 1rem; /* Ensure consistent font size */
+  transition: border-color 0.2s ease-in-out; /* Smooth focus effect */
+}
+.login-form input:focus {
+  outline: none;
+  border-color: var(--primary); /* Highlight border on focus */
+}
+.login-form button { 
+  width: 95%; 
+  background: var(--primary); 
+  color: white; 
+  padding: 0.75rem; 
+  border: none; 
+  border-radius: var(--border-radius-sm); /* Consistent border radius */
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out, transform 0.1s ease-in-out; /* Smooth hover/active effects */
+}
+.login-form button:hover {
+  background-color: #1d4ed8; /* Slightly darker primary on hover */
+}
+.login-form button:active {
+  transform: translateY(1px); /* Subtle press effect */
+}
+.login-form button:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
